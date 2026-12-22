@@ -1,14 +1,17 @@
 import { StyleSheet } from 'react-native';
-// REPLACE EVERYTHING HERE with this game's own palette and fonts. Keep the token names: kit.tsx uses them.
+/** Deep-space botanical: ink-violet night, luminous leaves, warm petals. `ink` is the text colour, so it is light. */
 export const C = {
-  ink: '#1D2433', inkSoft: '#5A6376', paper: '#FFFFFF', paperDim: '#EDEFF4', line: '#D5DAE4', off: '#AEB6C4',
-  primary: '#FFD23F', primaryEdge: '#D98E12', onPrimary: '#1D2433',
-  accent: '#FF6B4A', accentEdge: '#B8391F', onAccent: '#1D2433',
-  plainEdge: '#C2C9D6', softEdge: '#C2C9D6', good: '#2FB58A', white: '#FFFFFF',
+  night: '#150A2E', dusk: '#2B1560', haze: '#46238A',
+  ink: '#FFF4DC', inkSoft: '#CBBDEE', paper: '#2A1857', paperDim: '#402A7A', line: '#6650AE', off: '#7D6BB5',
+  primary: '#8EF0B4', primaryEdge: '#D6FFE4', onPrimary: '#1B0E3B',
+  accent: '#FFB3D4', accentEdge: '#FFDDEB', onAccent: '#3A1040',
+  good: '#5FE3A1', white: '#FFFFFF', dark: '#1B0E3B',
+  dew: '#8BE6FF', dewDeep: '#2E9FE0', sun: '#FFD25E', petal: '#FF8FC4', rock: '#CDB9D8', rockDark: '#8F7AA8', ember: '#FF8A66',
 };
-export const F = { display: 'BowlbyOne_400Regular', body: 'Figtree_600SemiBold', bold: 'Figtree_800ExtraBold' };
-/** Shape of buttons and cards: change these so games do not share a silhouette. */
-export const SHAPE = { button: 20, card: 26, icon: 16, edge: 6 };
+export const F = { display: 'Righteous_400Regular', body: 'Figtree_600SemiBold', bold: 'Figtree_800ExtraBold' };
+/** Buttons and cards are leaves: two round corners, two tight ones. */
+export const leaf = (big: number, small: number) => ({ borderTopLeftRadius: big, borderBottomRightRadius: big, borderTopRightRadius: small, borderBottomLeftRadius: small });
+export const SHAPE = { button: leaf(28, 9), card: leaf(44, 14), icon: leaf(20, 7), chip: leaf(18, 6) };
 export const text = StyleSheet.create({
   title: { fontFamily: F.display, fontSize: 30, color: C.ink },
   body: { fontFamily: F.body, fontSize: 16, lineHeight: 23, color: C.inkSoft },

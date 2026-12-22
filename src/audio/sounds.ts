@@ -1,11 +1,27 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 
-/** Add this game's own effects. 'tap' is used by the buttons in kit.tsx. */
+/** Every effect is made by scripts/make_sounds.py. */
 const FILES = {
   tap: require('../../assets/sounds/tap.wav'),
+  up: require('../../assets/sounds/up.wav'),
+  down: require('../../assets/sounds/down.wav'),
+  dew: require('../../assets/sounds/dew.wav'),
+  water: require('../../assets/sounds/water.wav'),
+  bloom: require('../../assets/sounds/bloom.wav'),
+  clean: require('../../assets/sounds/clean.wav'),
+  planet: require('../../assets/sounds/planet.wav'),
+  bump: require('../../assets/sounds/bump.wav'),
+  pop: require('../../assets/sounds/pop.wav'),
+  power: require('../../assets/sounds/power.wav'),
+  dry: require('../../assets/sounds/dry.wav'),
+  rest: require('../../assets/sounds/rest.wav'),
+  count: require('../../assets/sounds/count.wav'),
+  close: require('../../assets/sounds/close.wav'),
 };
 export type SoundName = keyof typeof FILES;
-const VOLUME: Record<SoundName, number> = { tap: 0.4 };
+const VOLUME: Record<SoundName, number> = {
+  tap: 0.4, up: 0.3, down: 0.3, dew: 0.4, water: 0.5, bloom: 0.5, clean: 0.55, planet: 0.6, bump: 0.65, pop: 0.6, power: 0.5, dry: 0.5, rest: 0.55, count: 0.45, close: 0.45,
+};
 
 let players: Partial<Record<SoundName, AudioPlayer>> = {};
 let music: AudioPlayer | null = null;
@@ -23,7 +39,7 @@ export function loadSounds() {
     }
     music = createAudioPlayer(require('../../assets/sounds/music.wav'));
     music.loop = true;
-    music.volume = 0.28;
+    music.volume = 0.3;
   });
 }
 export function unloadSounds() {

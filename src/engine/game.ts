@@ -53,6 +53,8 @@ export interface GameState {
   /** Next stretch (gap and the group after it) to fill. */
   nextGap: number; spawnedRocks: number; spawnedDews: number;
   score: number; dewCount: number; watered: number; blooms: number; chain: number; bestChain: number; closeCalls: number; perfects: number;
+  /** Clean laps over the whole trip. */
+  cleanTotal: number;
   /** Stars earned on each planet finished this trip. */
   planetStars: number[];
   revivesUsed: number;
@@ -205,7 +207,7 @@ function fillGap(s: GameState, n: number): void {
     if (guardLane) addRock(s, guard, 1, 0, s.planet >= 4 && random(s) < 0.35 * level + 0.1);
 
     // Every lap has at least one low rock, so staying low is never enough.
-    const must = guardLane || inLap === (s.planet + lap) % l.groups;
+    const must = guardLane || inLap === 1 + ((s.planet + lap) % (l.groups - 1)); // stretch 0 is empty on arrival
     if (must || random(s) < (s.easy ? 0.3 : 0.45 + 0.5 * level)) {
       let drift = s.planet >= 2 && !guardLane && random(s) < 0.6 ? (random(s) < 0.5 ? -0.18 : 0.16) : 0;
       if (drift !== 0 && freedom(low, drift, clear, from, back) < need) drift = 0;
@@ -266,7 +268,7 @@ export function createGame(options: { seed: number; mode?: Mode; easy?: boolean 
     planet: 0, layout: 0, origin: 0, growth: [], nextBed: 0, wet: false, warned: false, lap: 0, lapClean: true, cleanLaps: 0, travel: 0,
     water: mode === 'tutorial' ? 0 : WORLD.waterMax, refill: 0, leaves: WORLD.leaves, bubble: 0, breeze: 0, safe: 0,
     rocks: [], dews: [], nextGap: 0, spawnedRocks: 0, spawnedDews: 0,
-    score: 0, dewCount: 0, watered: 0, blooms: 0, chain: 0, bestChain: 0, closeCalls: 0, perfects: 0, planetStars: [], revivesUsed: 0,
+    score: 0, dewCount: 0, watered: 0, blooms: 0, chain: 0, bestChain: 0, closeCalls: 0, perfects: 0, cleanTotal: 0, planetStars: [], revivesUsed: 0,
     lesson: 0, lessonCount: 0, rng: options.seed >>> 0,
   };
   settle(s, s.theta);
@@ -322,7 +324,10 @@ function finishPlanet(s: GameState, events: GameEvent[]): void {
     return;
   }
   // The last lap ends at its last bed, so judge it here.
-  if (s.lapClean) s.cleanLaps += 1;
+  if (s.lapClean) {
+    s.cleanLaps += 1;
+    s.cleanTotal += 1;
+  }
   const laps = s.lap + 1;
   const stars = laps === WORLD.growth && s.cleanLaps === WORLD.growth ? 3 : laps <= WORLD.growth + 2 ? 2 : 1;
   if (stars === 3) s.perfects += 1;
@@ -486,6 +491,7 @@ function tick(s: GameState, events: GameEvent[]): void {
   if (s.theta >= s.origin + (s.lap + 1) * TAU) {
     if (s.lapClean) {
       s.cleanLaps += 1;
+      s.cleanTotal += 1;
       s.score += 50 * multiplier(s);
     }
     events.push(s.lapClean ? 'cleanLap' : 'lap');

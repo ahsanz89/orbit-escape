@@ -22,28 +22,32 @@ export function Icon({ name, size = 24, color = C.ink }: { name: IconName; size?
 }
 
 const KINDS = {
-  primary: { face: C.primary, edge: C.primaryEdge, label: C.onPrimary },
-  action: { face: C.accent, edge: C.accentEdge, label: C.onAccent },
+  primary: { face: C.primary, rim: C.primaryEdge, label: C.onPrimary },
+  action: { face: C.accent, rim: C.accentEdge, label: C.onAccent },
   /** For use on a card, where plain would blend in. */
-  soft: { face: C.paperDim, edge: C.softEdge, label: C.ink },
-  plain: { face: C.paper, edge: C.plainEdge, label: C.ink },
+  soft: { face: C.paperDim, rim: C.line, label: C.ink },
+  plain: { face: C.paper, rim: C.line, label: C.ink },
 };
 
-/** Chunky button that physically presses down onto its edge. */
-export function Button({ label, detail, onPress, kind = 'plain', big, disabled, style }: {
-  label: string; detail?: string; onPress: () => void; kind?: keyof typeof KINDS; big?: boolean; disabled?: boolean; style?: StyleProp<ViewStyle>;
+/** A leaf-shaped button with a vein. It dips and tilts a little when pressed. Labels never wrap: they shrink to fit. */
+export function Button({ label, detail, onPress, kind = 'plain', big, disabled, style, children }: {
+  label: string; detail?: string; onPress: () => void; kind?: keyof typeof KINDS; big?: boolean; disabled?: boolean; style?: StyleProp<ViewStyle>; children?: React.ReactNode;
 }) {
   const { play, tapHaptic } = useApp();
   const k = KINDS[kind];
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={detail ? `${label}, ${detail}` : label} accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled} onPressIn={tapHaptic} onPress={() => { play('tap'); onPress(); }} style={[{ opacity: disabled ? 0.5 : 1 }, style]}>
+      disabled={disabled} onPressIn={tapHaptic} onPress={() => { play('tap'); onPress(); }} style={[{ opacity: disabled ? 0.45 : 1 }, style]}>
       {({ pressed }) => (
-        <View style={{ paddingBottom: SHAPE.edge, borderRadius: SHAPE.button, backgroundColor: k.edge, transform: [{ translateY: pressed ? SHAPE.edge - 2 : 0 }], ...(pressed && { paddingBottom: 2, marginBottom: SHAPE.edge - 2 }) }}>
-          <View style={[s.face, { backgroundColor: k.face, minHeight: big ? 72 : 54 }]}>
-            <Text maxFontSizeMultiplier={1.3} style={{ fontFamily: F.display, fontSize: big ? 28 : 18, color: k.label }}>{label}</Text>
-            {detail ? <Text maxFontSizeMultiplier={1.3} style={{ fontFamily: F.bold, fontSize: 13, color: k.label }}>{detail}</Text> : null}
+        <View style={[s.face, { backgroundColor: k.face, borderColor: k.rim, minHeight: big ? 70 : 52 }, pressed && { transform: [{ scale: 0.96 }, { rotate: '-1deg' }] }]}>
+          <View style={StyleSheet.absoluteFill} pointerEvents="none">
+            <Svg width="100%" height="100%" viewBox="0 0 200 60" preserveAspectRatio="none">
+              <Path d="M-4 64 Q90 40 206 -6 M60 49 Q84 50 100 62 M104 36 Q134 40 152 58 M84 42 Q86 20 104 -4 M130 26 Q134 12 146 -4" stroke={k.label} strokeOpacity={0.1} strokeWidth={2.5} fill="none" />
+            </Svg>
           </View>
+          {children}
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} maxFontSizeMultiplier={1.2} style={{ fontFamily: F.display, fontSize: big ? 28 : children ? 15 : 19, color: k.label }}>{label}</Text>
+          {detail ? <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} maxFontSizeMultiplier={1.2} style={{ fontFamily: F.bold, fontSize: 13, color: k.label }}>{detail}</Text> : null}
         </View>
       )}
     </Pressable>
@@ -80,19 +84,19 @@ export function Toggle({ label, detail, value, onChange }: { label: string; deta
         <Text style={text.strong}>{label}</Text>
         <Text style={[text.body, { fontSize: 14, lineHeight: 19 }]}>{detail}</Text>
       </View>
-      <View style={[s.switch, { backgroundColor: value ? C.good : C.off, alignItems: value ? 'flex-end' : 'flex-start' }]}>
-        <View style={s.knob}>{value ? <Icon name="check" size={14} color={C.good} /> : null}</View>
+      <View style={[s.switch, { backgroundColor: value ? C.good : C.paperDim, borderColor: value ? C.good : C.off, alignItems: value ? 'flex-end' : 'flex-start' }]}>
+        <View style={s.knob}>{value ? <Icon name="check" size={14} color={C.dark} /> : null}</View>
       </View>
     </Pressable>
   );
 }
 
 const s = StyleSheet.create({
-  face: { borderRadius: SHAPE.button, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 8 },
-  icon: { width: 48, height: 48, borderRadius: SHAPE.icon, backgroundColor: C.paper, alignItems: 'center', justifyContent: 'center' },
-  card: { backgroundColor: C.paper, borderRadius: SHAPE.card, padding: 20 },
+  face: { ...SHAPE.button, borderWidth: 2, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 10, paddingVertical: 6 },
+  icon: { width: 48, height: 48, ...SHAPE.icon, borderWidth: 2, borderColor: C.line, backgroundColor: C.paper, alignItems: 'center', justifyContent: 'center' },
+  card: { backgroundColor: C.paper, ...SHAPE.card, borderWidth: 2, borderColor: C.line, padding: 20 },
   track: { height: 10, borderRadius: 5, backgroundColor: C.paperDim, overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingVertical: 8 },
-  switch: { width: 56, height: 32, borderRadius: 16, padding: 4, justifyContent: 'center' },
+  switch: { width: 56, height: 32, borderRadius: 16, borderWidth: 2, padding: 2, justifyContent: 'center' },
   knob: { width: 24, height: 24, borderRadius: 12, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
 });

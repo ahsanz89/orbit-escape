@@ -17,8 +17,8 @@ interface Value {
   play: (name: SoundName) => void;
   tapHaptic: () => void;
   buzz: (kind: 'light' | 'heavy' | 'success') => void;
-  /** Menu music gives way during play, if the game has its own music. */
-  setInGame: (v: boolean) => void;
+  /** Quiets the music while a trip is paused. */
+  setHush: (v: boolean) => void;
 }
 const Context = createContext<Value | null>(null);
 
@@ -31,7 +31,7 @@ export function useApp(): Value {
 export function AppStateProvider({ children, onReady }: { children: React.ReactNode; onReady: () => void }) {
   const [progress, setP] = useState(DEFAULT_PROGRESS);
   const [settings, setS] = useState(DEFAULT_SETTINGS);
-  const [inGame, setInGame] = useState(false);
+  const [hush, setHush] = useState(false);
   const [ready, setReady] = useState(false);
   const latest = useRef(progress);
   const systemCalm = useReducedMotion();
@@ -51,11 +51,11 @@ export function AppStateProvider({ children, onReady }: { children: React.ReactN
 
   useEffect(() => {
     if (!ready) return;
-    const on = settings.music && !inGame;
+    const on = settings.music && !hush;
     setMusic(on);
     const sub = NativeAppState.addEventListener('change', (state) => setMusic(state === 'active' && on));
     return () => sub.remove();
-  }, [ready, settings.music, inGame]);
+  }, [ready, settings.music, hush]);
 
   const setProgress = useCallback((p: Progress) => { latest.current = p; setP(p); save(deviceKV, 'game.progress', p); }, []);
   const setSettings = useCallback((v: Settings) => { setS(v); save(deviceKV, 'game.settings', v); }, []);
@@ -71,7 +71,7 @@ export function AppStateProvider({ children, onReady }: { children: React.ReactN
   const tapHaptic = useCallback(() => buzz('light'), [buzz]);
 
   const value = useMemo(
-    () => ({ progress, settings, calm: settings.reduceEffects || systemCalm, getProgress, setProgress, setSettings, play, tapHaptic, buzz, setInGame }),
+    () => ({ progress, settings, calm: settings.reduceEffects || systemCalm, getProgress, setProgress, setSettings, play, tapHaptic, buzz, setHush }),
     [progress, settings, systemCalm, getProgress, setProgress, setSettings, play, tapHaptic, buzz],
   );
   return ready ? <Context.Provider value={value}>{children}</Context.Provider> : null;
