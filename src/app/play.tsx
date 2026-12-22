@@ -187,7 +187,7 @@ export default function Play() {
           <Text accessibilityRole="header" style={[text.title, { textAlign: 'center' }]}>Paused</Text>
           <Text style={[text.body, { textAlign: 'center' }]}>Spout is hovering above {planet.name}.</Text>
           <Button kind="primary" big label="Resume" onPress={() => setCount(3)} />
-          <Row><Button kind="soft" style={{ flex: 1 }} label="Start over" onPress={again} /><Button kind="soft" style={{ flex: 1 }} label="Home" onPress={leave} /></Row>
+          <Row><Button kind="soft" style={{ flex: 1 }} label="Restart" onPress={again} /><Button kind="soft" style={{ flex: 1 }} label="Home" onPress={leave} /></Row>
         </Overlay>
       ) : null}
       {outcome ? (
@@ -219,7 +219,7 @@ function Results({ outcome }: { outcome: Outcome }) {
         <View style={{ alignItems: 'center', gap: 4 }}>
           <View style={s.garden}>
             {grown.slice(-5).map((g, i) => (
-              <View key={i} style={{ alignItems: 'center' }}><PlanetPortrait p={PLANETS[g.planet]} size={54} stars={g.stars} beds={5} face={false} /><View style={{ flexDirection: 'row' }}>{Array.from({ length: g.stars }, (_, k) => <StarArt key={k} size={12} />)}</View></View>
+              <View key={i} style={{ alignItems: 'center' }}><PlanetPortrait p={PLANETS[g.planet]} size={44} stars={g.stars} beds={5} face={false} /><View style={{ flexDirection: 'row' }}>{Array.from({ length: g.stars }, (_, k) => <StarArt key={k} size={12} />)}</View></View>
             ))}
           </View>
           <Text style={[text.body, { fontSize: 14, lineHeight: 18, textAlign: 'center' }]}>{grown.length > 5 ? `${grown.length} planets grown. ` : ''}{first > 0 ? `${first} new in your galaxy${left > 0 ? `, ${left} still bare` : '. It is complete!'}` : 'All safe in your galaxy'}</Text>

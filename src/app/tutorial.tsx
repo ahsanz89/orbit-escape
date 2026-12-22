@@ -16,7 +16,7 @@ import { EASY_TEXT } from './settings';
 const LESSONS = [
   { title: 'Tap to fly high', body: 'Collect 3 drops of dew.' },
   { title: 'Tap to fly low', body: 'Pass over 3 beds to water them.' },
-  { title: 'Mind the sleepy rocks', body: 'Change orbit to get past 3 of them.' },
+  { title: 'Mind the rocks', body: 'Change orbit to pass 3 of them.' },
   { title: 'Now make it bloom', body: 'Dew up high, beds down low. Fill all the pips.' },
 ];
 const ROUTE = [0];
@@ -59,16 +59,16 @@ export default function Tutorial() {
 
   const lesson = LESSONS[Math.min(hud.lesson, 3)];
   const ready = hud.phase === 'ready';
-  const tally = !ready && hud.lesson < 3 ? ` ${hud.lessonCount}/3` : '';
+  const tally = !ready && hud.lesson < 3 ? `${hud.lessonCount} of 3` : '';
   return (
     <View style={{ flex: 1, backgroundColor: C.night }}>
       <GameView ref={game} mode="tutorial" skin={progress.skin} calm={calm} route={ROUTE} onEvents={onEvents} />
       {hud.phase === 'ready' || hud.phase === 'playing' ? (
         <View pointerEvents="box-none" style={[s.top, { paddingTop: insets.top + 10 }]}>
           <Animated.View key={hud.lesson} entering={calm ? undefined : FadeInUp.duration(220)} pointerEvents="none" style={s.tip} accessibilityLiveRegion="polite">
-            <View style={{ flexDirection: 'row', gap: 5 }} accessible accessibilityLabel={`Step ${hud.lesson + 1} of 4`}>{LESSONS.map((_, i) => <LeafArt key={i} size={14} lost={i >= hud.lesson} />)}</View>
+            <View style={{ flexDirection: 'row', gap: 5 }} accessible accessibilityLabel={`Step ${hud.lesson + 1} of 4`}>{LESSONS.map((_, i) => <LeafArt key={i} size={14} lost={i >= hud.lesson} />)}<Text allowFontScaling={false} style={[text.strong, { fontSize: 13, lineHeight: 15, marginLeft: 4, color: C.primary }]}>{tally}</Text></View>
             <Text numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2} style={[text.title, { fontSize: 21 }]}>{ready ? 'Meet Spout' : lesson.title}</Text>
-            <Text numberOfLines={2} maxFontSizeMultiplier={1.15} style={[text.body, { fontSize: 15, lineHeight: 19 }]}>{ready ? 'It circles on its own. Tap anywhere to begin.' : hint || `${lesson.body}${tally}`}</Text>
+            <Text numberOfLines={2} maxFontSizeMultiplier={1.15} style={[text.body, { fontSize: 15, lineHeight: 19 }]}>{ready ? 'It circles on its own. Tap anywhere to begin.' : hint || lesson.body}</Text>
           </Animated.View>
           <Button label="Skip" onPress={go} style={{ width: 76 }} />
         </View>

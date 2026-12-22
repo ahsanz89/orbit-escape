@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React, { memo, useId } from 'react';
 import { View } from 'react-native';
 import Svg, { Circle, ClipPath, Defs, Ellipse, G, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { SKINS } from '../engine/meta';
@@ -62,12 +62,15 @@ const GRASS = tufts(64, 3, 8);
 const WILD = [tufts(20, 7, 12), tufts(23, 1, 13), tufts(26, 5, 14)];
 const LAND = 'M-70 -14 Q-60 -52 -26 -62 Q-6 -66 -8 -48 Q-12 -34 -30 -34 Q-44 -30 -42 -12 Q-44 4 -58 2 Q-72 0 -70 -14 Z M14 -70 Q46 -64 62 -38 Q70 -20 56 -18 Q42 -20 40 -36 Q36 -50 20 -50 Q4 -56 14 -70 Z M-52 30 Q-34 20 -20 34 Q-8 50 -22 64 Q-34 72 -50 54 Q-62 40 -52 30 Z M24 34 Q40 14 62 14 Q76 18 66 40 Q54 62 34 66 Q18 66 18 52 Q18 42 24 34 Z';
 
-export const Atmosphere = ({ color, size }: { color: string; size: number }) => (
-  <Svg width={size} height={size} viewBox="-130 -130 260 260">
-    <Defs><RadialGradient id="air" cx="0" cy="0" r="130" gradientUnits="userSpaceOnUse"><Stop offset="0.56" stopColor={color} stopOpacity={0.5} /><Stop offset="0.72" stopColor={color} stopOpacity={0.16} /><Stop offset="1" stopColor={color} stopOpacity={0} /></RadialGradient></Defs>
-    <Circle r={130} fill="url(#air)" />
-  </Svg>
-);
+/** Gradient names must be unique across every screen that is mounted. */
+const useName = () => `g${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+export function Atmosphere({ color, size }: { color: string; size: number }) {
+  const id = useName();
+  return <Svg width={size} height={size} viewBox="-130 -130 260 260">
+    <Defs><RadialGradient id={id} cx="0" cy="0" r="130" gradientUnits="userSpaceOnUse"><Stop offset="0.56" stopColor={color} stopOpacity={0.5} /><Stop offset="0.72" stopColor={color} stopOpacity={0.16} /><Stop offset="1" stopColor={color} stopOpacity={0} /></RadialGradient></Defs>
+    <Circle r={130} fill={`url(#${id})`} />
+  </Svg>;
+}
 function Bare({ p }: { p: Planet }) {
   return (
     <G>
@@ -229,14 +232,15 @@ function Frond({ color, transform }: { color: string; transform: string }) {
 }
 export const Sky = memo(function Sky({ width: w, height: h, dim = false }: { width: number; height: number; dim?: boolean }) {
   const k = Math.min(w / 390, h / 700, 1.9);
+  const id = useName();
   return (
     <Svg width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
       <Defs>
-        <RadialGradient id="sky" cx={w * 0.5} cy={h * 0.52} r={Math.max(w, h) * 0.62} gradientUnits="userSpaceOnUse"><Stop offset="0" stopColor={dim ? C.dusk : C.haze} /><Stop offset="0.5" stopColor={dim ? '#21104C' : C.dusk} /><Stop offset="1" stopColor={C.night} /></RadialGradient>
-        <ClipPath id="all"><Rect width={w} height={h} /></ClipPath>
+        <RadialGradient id={id} cx={w * 0.5} cy={h * 0.52} r={Math.max(w, h) * 0.62} gradientUnits="userSpaceOnUse"><Stop offset="0" stopColor={dim ? C.dusk : C.haze} /><Stop offset="0.5" stopColor={dim ? '#21104C' : C.dusk} /><Stop offset="1" stopColor={C.night} /></RadialGradient>
+        <ClipPath id={`${id}c`}><Rect width={w} height={h} /></ClipPath>
       </Defs>
-      <Rect width={w} height={h} fill="url(#sky)" />
-      <G clipPath="url(#all)">
+      <Rect width={w} height={h} fill={`url(#${id})`} />
+      <G clipPath={`url(#${id}c)`}>
         {Array.from({ length: 64 }, (_, i) => {
           const x = ((i * 0.61803 + 0.13) % 1) * w;
           const y = ((i * 0.41421 + 0.31) % 1) * h;

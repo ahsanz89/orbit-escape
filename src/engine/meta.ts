@@ -11,7 +11,7 @@ export interface Grown { planet: number; stars: number }
 export const SKINS = [
   { name: 'Spout', body: '#FFC94D', shade: '#D98A2B', trim: '#FF7A5C', cost: 0 },
   { name: 'Minty', body: '#8EF0C4', shade: '#3FB58D', trim: '#FFF3DC', cost: 60 },
-  { name: 'Ladybird', body: '#FF6F6F', shade: '#C2394E', trim: '#2A1A4A', cost: 140 },
+  { name: 'Ladybird', body: '#FF6F6F', shade: '#C2394E', trim: '#FFD95A', cost: 140 },
   { name: 'Moonlight', body: '#C9D3FF', shade: '#7F8BD6', trim: '#FFD95A', cost: 240 },
   { name: 'Blossom', body: '#FFB0D5', shade: '#DB6BA2', trim: '#8EF0C4', cost: 380 },
   { name: 'Copper', body: '#F0A07A', shade: '#A9583F', trim: '#7CE0E8', cost: 600 },

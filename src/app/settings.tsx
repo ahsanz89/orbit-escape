@@ -20,7 +20,7 @@ export default function Settings() {
         <Toggle label="Sound" detail="Drips, chimes and bumps" value={settings.sound} onChange={set('sound')} />
         <Toggle label="Music" detail="A slow waltz for flying in circles" value={settings.music} onChange={set('music')} />
         <Toggle label="Vibration" detail="A small buzz on taps and bumps" value={settings.haptics} onChange={set('haptics')} />
-        <Toggle label="Fewer effects" detail="No shaking, sparkles or drifting" value={settings.reduceEffects} onChange={set('reduceEffects')} />
+        <Toggle label="Fewer effects" detail="No shaking, sparkles or spinning" value={settings.reduceEffects} onChange={set('reduceEffects')} />
       </Card>
       <Button label="Fly the tutorial again" onPress={() => router.push('/tutorial')} />
       <Card><Text style={text.body}>{Constants.expoConfig?.name} {Constants.expoConfig?.version}. Plays offline. No ads, no account, and nothing is sent to us.</Text></Card>
