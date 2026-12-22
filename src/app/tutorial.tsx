@@ -17,7 +17,7 @@ const LESSONS = [
   { title: 'Tap to fly high', body: 'Collect 3 drops of dew.' },
   { title: 'Tap to fly low', body: 'Pass over 3 beds to water them.' },
   { title: 'Mind the rocks', body: 'Change orbit to pass 3 of them.' },
-  { title: 'Now make it bloom', body: 'Dew up high, beds down low. Fill all the pips.' },
+  { title: 'Make it bloom', body: 'Dew up high, beds down low. Fill all the pips.' },
 ];
 const ROUTE = [0];
 
