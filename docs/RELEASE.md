@@ -16,7 +16,7 @@ Google's requirements were checked for this set of games on 22 December 2026. Ch
 
 **Data safety draft:** no data collected, no data shared. The app makes no network requests. Progress is saved only in app storage (Android's own backup may copy it to the player's Google account).
 
-**Name:** our search found no game called Bloomaround; that is not a trademark check. The application ID is `com.orbitescape.game` and can never change after the first upload, so decide on it before then.
+**Name:** our search found no game called Bloomaround; that is not a trademark check. The application ID is `com.bloomaround.game` and can never change after the first upload, so decide on it before then.
 
 ## Store listing draft
 - **Title:** Bloomaround: Planet Garden
